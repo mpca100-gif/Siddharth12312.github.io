@@ -1,0 +1,437 @@
+export type DisciplineId = 'full-stack' | 'ai-genai' | 'cloud-backend' | 'dsa-leadership';
+
+export interface ProjectItem {
+  id: string;
+  tag: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  highlights: string[];
+  stack: string[];
+  metric?: string;
+  mockupType:
+    | 'ems'
+    | 'shopbase'
+    | 'chat'
+    | 'recipe'
+    | 'bus'
+    | 'landing'
+    | 'resume-analyzer'
+    | 'rag-qa'
+    | 'whatsapp'
+    | 'aws-docker'
+    | 'leetcode'
+    | 'hackathon';
+}
+
+export interface DoorDiscipline {
+  id: DisciplineId;
+  doorLabelTop: string;
+  doorLabelBottom: string;
+  title: string;
+  kicker: string;
+  summary: string;
+  color: string;
+  colorDark: string;
+  accentTint: string;
+  capabilities: string[];
+  projects: ProjectItem[];
+}
+
+export interface StoryEntry {
+  id: string;
+  yearDisplay: string;
+  dateRange: string;
+  role: string;
+  organization: string;
+  location?: string;
+  bullets: string[];
+}
+
+export interface SkillGroup {
+  category: string;
+  items: string[];
+}
+
+export const PROFILE = {
+  firstName: 'Siddharth',
+  fullName: 'Siddharth Singh Sengar',
+  statusBadge: 'Open to Software & AI Engineering Roles',
+  locationLabel: 'INDIA · REMOTE-FIRST',
+  educationBadge: "IIT PATNA MCA '28",
+  tagline: 'Full-Stack Developer | React & Node.js | Next.js | TypeScript | Python | AI / GenAI',
+  summary:
+    'Full-Stack Developer with hands-on experience designing, developing, and maintaining web applications using React, Node.js, Express, MongoDB, Next.js, TypeScript, and Python. Experienced in RESTful APIs, authentication, database design, WhatsApp Chatbot integration, and AI-powered applications using LangChain, OpenAI APIs, and RAG.',
+  links: {
+    linkedin: 'https://linkedin.com/in/siddharthsengar-iit',
+    linkedinHandle: 'linkedin.com/in/siddharthsengar-iit',
+    github: 'https://github.com/mpca100-gif',
+    githubHandle: 'github.com/mpca100-gif',
+    leetcode: 'https://leetcode.com/u/sidpratap',
+    leetcodeHandle: 'leetcode.com/u/sidpratap',
+  },
+  flipRoles: [
+    'Full-Stack Dev',
+    'Software Engineer',
+    'Next.js Builder',
+    'AI / GenAI Dev',
+    'Problem Solver',
+  ],
+  abilityStats: [
+    { label: 'Full-Stack & Next.js', score: 92, dots: 9 },
+    { label: 'AI / RAG & LangChain', score: 88, dots: 9 },
+    { label: 'Backend, Auth & DBs', score: 87, dots: 9 },
+    { label: 'DSA & Problem Solving', score: 85, dots: 8 },
+  ],
+  abilityMeta: [
+    { key: 'based', value: 'India' },
+    { key: 'leetcode', value: '450+ Solved' },
+    { key: 'degree', value: 'MCA @ IIT Patna' },
+  ],
+};
+
+export const DOORS: DoorDiscipline[] = [
+  {
+    id: 'full-stack',
+    doorLabelTop: 'FULL-STACK',
+    doorLabelBottom: 'WEB',
+    title: 'Full-Stack Web',
+    kicker: 'REACT · NODE.JS · NEXT.JS · TYPESCRIPT',
+    summary:
+      'Production web apps engineered end to end — from accessible React & Tailwind interfaces to role-based auth, WebSockets, and MongoDB/PostgreSQL APIs.',
+    color: '#202E47',
+    colorDark: '#1A263C',
+    accentTint: '#2E4368',
+    capabilities: [
+      'End-to-end React, Node.js & Next.js (App Router) builds',
+      'RBAC auth with NextAuth v5, Google OAuth & JWT',
+      'Real-time bidirectional messaging via WebSockets',
+      'Jest unit testing & ~30% faster query/app logic',
+      'Responsive interfaces with React, Vite & Tailwind CSS',
+    ],
+    projects: [
+      {
+        id: 'ems',
+        tag: 'FULL-STACK SYSTEM · RBAC',
+        title: 'Employee Management System',
+        subtitle: 'Multi-role enterprise portal with NextAuth v5, Docker & Jest',
+        description:
+          'Developed a full-stack employee management system supporting Role-Based Access Control (RBAC) for Admin, Manager, and Employee workflows, backed by NextAuth v5, Google OAuth, bcrypt, REST APIs, and optimized MongoDB schemas.',
+        highlights: [
+          'RBAC permission gates across Admin, Manager, and Employee dashboards',
+          'Implemented NextAuth v5, Google OAuth, and bcrypt credential security',
+          'Added Jest unit tests and optimized database queries for ~30% efficiency gain',
+        ],
+        stack: ['Next.js', 'TypeScript', 'NextAuth v5', 'MongoDB', 'Docker', 'Jest'],
+        metric: '~30% Efficiency Gain',
+        mockupType: 'ems',
+      },
+      {
+        id: 'shopbase',
+        tag: 'FULL-STACK E-COMMERCE',
+        title: 'ShopBase — E-Commerce Platform',
+        subtitle: 'Product catalog, cart state, checkout & admin routes',
+        description:
+          'Full-stack commerce platform built with MongoDB, Express.js, React, and Node.js featuring product discovery, cart management, checkout workflows, JWT authentication, protected user/admin access, and structured data models.',
+        highlights: [
+          'End-to-end product listing, cart management, and checkout flows',
+          'JWT authentication with protected routes and separate user/admin roles',
+          'RESTful backend APIs modeled with Express.js and MongoDB',
+        ],
+        stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js', 'JWT'],
+        mockupType: 'shopbase',
+      },
+      {
+        id: 'realtime-chat',
+        tag: 'REAL-TIME MESSAGING',
+        title: 'Real-Time Chat Application',
+        subtitle: 'Low-latency bidirectional WebSocket communication',
+        description:
+          'Built a live messaging application powered by Node.js, Express.js, and bidirectional WebSockets for instant multi-user room updates without polling.',
+        highlights: [
+          'Persistent bidirectional WebSocket event channels',
+          'Instant message broadcast, typing indicators, and live presence',
+        ],
+        stack: ['Node.js', 'Express.js', 'WebSockets', 'JavaScript'],
+        mockupType: 'chat',
+      },
+      {
+        id: 'recipe-app',
+        tag: 'NEXT.JS FRONTEND',
+        title: 'Recipe Sharing Application',
+        subtitle: 'Reusable component system & intuitive culinary discovery',
+        description:
+          'Created a clean recipe-sharing web interface in Next.js and React with modular, reusable UI components and user-friendly navigation.',
+        highlights: [
+          'Modular Next.js & React component architecture',
+          'Responsive browsing and category filtering experience',
+        ],
+        stack: ['Next.js', 'React.js', 'JavaScript'],
+        mockupType: 'recipe',
+      },
+      {
+        id: 'bus-booking',
+        tag: 'INTERACTIVE UI',
+        title: 'Bus Seat Booking & Frontend Builds',
+        subtitle: 'Dynamic seat selection + Customer Segmentation & Flower Shop sites',
+        description:
+          'Built an interactive seat-booking interface with live seat selection states, alongside a Customer Segmentation Landing Page (React, Vite, Tailwind CSS) and a Flower Shop Website.',
+        highlights: [
+          'Interactive seat map with real-time selection and fare summary',
+          'Additional builds: Customer Segmentation Landing Page & Flower Shop Website',
+        ],
+        stack: ['JavaScript', 'React', 'Vite', 'Tailwind CSS', 'HTML5', 'CSS3'],
+        mockupType: 'bus',
+      },
+    ],
+  },
+  {
+    id: 'ai-genai',
+    doorLabelTop: 'AI &',
+    doorLabelBottom: 'GENAI',
+    title: 'AI & GenAI',
+    kicker: 'LANGCHAIN · RAG PIPELINES · VECTOR DATABASES',
+    summary:
+      'Applied AI systems combining LangChain, OpenAI & Gemini APIs, semantic chunking, and vector databases (Pinecone, ChromaDB) for grounded, context-aware workflows.',
+    color: '#3D2938',
+    colorDark: '#2E1E2A',
+    accentTint: '#593A51',
+    capabilities: [
+      'Retrieval-Augmented Generation (RAG) pipelines',
+      'Document ingestion, chunking & vector embeddings',
+      'Similarity search via Pinecone & ChromaDB',
+      'OpenAI, Gemini & Hugging Face LLM orchestration',
+      'Prompt engineering & measurable latency/time wins',
+    ],
+    projects: [
+      {
+        id: 'ai-resume-analyzer',
+        tag: 'RAG · NLP APPLICATION',
+        title: 'AI Resume Analyzer',
+        subtitle: 'Automated candidate skill extraction & job-description matching',
+        description:
+          'Built an AI-powered resume screening application in Python and LangChain to extract candidate skills, experience, and keywords, then compare profiles against job descriptions via RAG embeddings.',
+        highlights: [
+          'Extracts structured skills, experience, and domain keywords via NLP',
+          'RAG similarity retrieval compares candidate profiles against job descriptions',
+          'Reported ~50% reduction in manual screening time in performance checks',
+        ],
+        stack: ['Python', 'LangChain', 'OpenAI API', 'NLP', 'Vector Database'],
+        metric: '~50% Screening Time Saved',
+        mockupType: 'resume-analyzer',
+      },
+      {
+        id: 'rag-doc-qa',
+        tag: 'DOCUMENT INTELLIGENCE',
+        title: 'RAG Pipeline for Document Q&A',
+        subtitle: 'End-to-end ingestion, chunking, embeddings & context synthesis',
+        description:
+          'Engineered a document question-answering pipeline handling text ingestion, semantic chunking, vector embedding generation, similarity retrieval, and grounded LLM response generation.',
+        highlights: [
+          'Automated document ingestion and overlap-aware text chunking',
+          'Semantic vector retrieval connected directly to LLM synthesis',
+          'Grounded context-aware answers that cite retrieved document passages',
+        ],
+        stack: ['Python', 'LangChain', 'Vector Database', 'Embeddings', 'LLM'],
+        mockupType: 'rag-qa',
+      },
+    ],
+  },
+  {
+    id: 'cloud-backend',
+    doorLabelTop: 'CLOUD &',
+    doorLabelBottom: 'BACKEND',
+    title: 'Cloud & Backend',
+    kicker: 'AWS · DOCKER · POSTGRESQL · CHATBOT INTEGRATIONS',
+    summary:
+      'Reliable APIs, client-facing WhatsApp Chatbot integrations, query-tuned MongoDB & PostgreSQL schemas, Dockerized services, and AWS cloud fundamentals.',
+    color: '#647660',
+    colorDark: '#4D5C4A',
+    accentTint: '#7C9177',
+    capabilities: [
+      'WhatsApp Chatbot integration across client sites',
+      'MongoDB & PostgreSQL schema modeling & indexing',
+      'AWS (EC2, S3, VPC) & Docker containerization',
+      'GitHub Actions & CI/CD pipeline fundamentals',
+      'API verification & automated testing (Postman, Jest)',
+    ],
+    projects: [
+      {
+        id: 'whatsapp-integrations',
+        tag: 'PRODUCTION CLIENT WORK · WEBSITE ON CALL',
+        title: 'Client Websites & WhatsApp Chatbots',
+        subtitle: 'Full-stack web builds with direct WhatsApp customer communication',
+        description:
+          'During my Junior Developer Internship at Website On Call, developed and maintained multiple client websites with MongoDB, Express.js, React, and Node.js, and integrated WhatsApp Chatbot workflows for direct customer engagement.',
+        highlights: [
+          'Built and shipped interactive UI components tailored to client specs',
+          'Integrated WhatsApp Chatbot touchpoints across live client websites',
+          'Diagnosed production bugs and streamlined dev workflows (~30% efficiency boost)',
+        ],
+        stack: ['React.js', 'Node.js', 'MongoDB', 'WhatsApp Chatbot', 'REST APIs'],
+        metric: '~30% Dev Efficiency',
+        mockupType: 'whatsapp',
+      },
+      {
+        id: 'cloud-devops-stack',
+        tag: 'INFRASTRUCTURE & DATA LAYER',
+        title: 'Containerized APIs, Databases & Cloud',
+        subtitle: 'Docker, AWS (EC2, S3, VPC), MongoDB, PostgreSQL & Vector Stores',
+        description:
+          'Designed normalized and document data models across PostgreSQL and MongoDB, containerized full-stack services with Docker, and configured AWS compute, storage, and networking primitives alongside GitHub Actions CI/CD.',
+        highlights: [
+          'AWS EC2, S3, and VPC configuration for application hosting and storage',
+          'Dockerized Next.js & Node.js services with Jest & Postman API testing',
+          'Hybrid data architecture spanning SQL, NoSQL, Pinecone, and ChromaDB',
+        ],
+        stack: ['AWS (EC2, S3, VPC)', 'Docker', 'PostgreSQL', 'MongoDB', 'GitHub Actions', 'Linux'],
+        mockupType: 'aws-docker',
+      },
+    ],
+  },
+  {
+    id: 'dsa-leadership',
+    doorLabelTop: 'DSA &',
+    doorLabelBottom: 'LEADERSHIP',
+    title: 'DSA & Leadership',
+    kicker: '450+ LEETCODE · HACKATHONS · TECHNICAL WRITING',
+    summary:
+      'Strong CS fundamentals backed by 450+ LeetCode solutions, national hackathon placement, open-source contributions, technical writing, and campus leadership.',
+    color: '#8E5334',
+    colorDark: '#724127',
+    accentTint: '#A96744',
+    capabilities: [
+      '450+ Data Structures & Algorithms problems solved',
+      '5th Position — India Open Marathon Hackathon',
+      'Technical Content Writing (Web3 & Modern Dev)',
+      'Placement Coordinator & Open-Source Contributor',
+      'PW Skills Full Stack Program (PwC-certified)',
+    ],
+    projects: [
+      {
+        id: 'leetcode-cs',
+        tag: 'ALGORITHMS & CS CORE',
+        title: '450+ DSA Problems & CS Foundations',
+        subtitle: 'Consistent problem-solving on LeetCode (sidpratap)',
+        description:
+          'Solved 450+ Data Structures and Algorithms problems on LeetCode alongside deep academic grounding in OOP, DBMS, Operating Systems, Computer Networks, and System Design Basics.',
+        highlights: [
+          '450+ problems across arrays, trees, graphs, dynamic programming & greedy',
+          'Strong grounding in DSA, OOP, DBMS, OS, Networks, and System Design',
+          'Incoming MCA scholar at Indian Institute of Technology (IIT) Patna (2026–2028)',
+        ],
+        stack: ['DSA', 'Python', 'TypeScript', 'OOP', 'DBMS', 'System Design'],
+        metric: '450+ LeetCode',
+        mockupType: 'leetcode',
+      },
+      {
+        id: 'hackathons-leadership',
+        tag: 'HACKATHONS · WRITING · COMMUNITY',
+        title: 'Hackathons, Technical Writing & Leadership',
+        subtitle: 'India Open Marathon #5, Current Technical Literature & Placement Cell',
+        description:
+          'Secured 5th position in the India Open Marathon Hackathon, competed in a Bhopal hackathon, served as Placement Coordinator, authored Web3 & engineering articles, and contributed to open-source projects on GitHub.',
+        highlights: [
+          'Secured 5th position in India Open Marathon Hackathon + Bhopal Hackathon',
+          'Authored technical articles on Web3 & software dev at Current Technical Literature',
+          'Served as Placement Coordinator & completed PW Skills (PwC-certified curriculum)',
+        ],
+        stack: ['Hackathons', 'Web3 Writing', 'Open Source', 'GitHub', 'Leadership'],
+        metric: '5th Place National Hackathon',
+        mockupType: 'hackathon',
+      },
+    ],
+  },
+];
+
+export const SKILL_GROUPS: SkillGroup[] = [
+  {
+    category: 'Languages',
+    items: ['JavaScript', 'TypeScript', 'Python', 'SQL', 'HTML5', 'CSS3'],
+  },
+  {
+    category: 'Frontend',
+    items: ['React.js', 'Next.js (App Router)', 'Tailwind CSS', 'Responsive Web Design'],
+  },
+  {
+    category: 'Backend & Auth',
+    items: ['Node.js', 'Express.js', 'RESTful APIs', 'WebSockets', 'JWT', 'OAuth 2.0', 'NextAuth.js'],
+  },
+  {
+    category: 'Databases & Vector',
+    items: ['MongoDB', 'PostgreSQL', 'Pinecone', 'ChromaDB', 'Database Modeling', 'Query Optimization'],
+  },
+  {
+    category: 'AI & GenAI',
+    items: ['LangChain', 'RAG', 'OpenAI API', 'Gemini API', 'Hugging Face', 'Prompt Engineering', 'Vector Embeddings'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    items: ['AWS (EC2, S3, VPC)', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'CI/CD Fundamentals'],
+  },
+  {
+    category: 'Testing & Integrations',
+    items: ['WhatsApp Chatbot Integration', 'Jest', 'Postman', 'Unit Testing', 'API Testing'],
+  },
+  {
+    category: 'CS Fundamentals',
+    items: ['DSA', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks', 'System Design Basics'],
+  },
+];
+
+export const STORY_TIMELINE: StoryEntry[] = [
+  {
+    id: 'iit-patna',
+    yearDisplay: '2026',
+    dateRange: '2026 — 2028',
+    role: 'Master of Computer Applications (MCA)',
+    organization: 'Indian Institute of Technology (IIT) Patna',
+    location: 'Hybrid',
+    bullets: [
+      'Advancing software engineering, distributed systems, and applied AI/GenAI foundations at IIT Patna.',
+      'Combining academic computer science depth with production full-stack and RAG system engineering.',
+    ],
+  },
+  {
+    id: 'website-on-call',
+    yearDisplay: '2025',
+    dateRange: 'NOV 2024 — MAR 2025',
+    role: 'Junior Developer Intern',
+    organization: 'Website On Call',
+    bullets: [
+      'Developed and maintained multiple client websites using React, Node.js, Express, and MongoDB, building frontend components and core functionality.',
+      'Integrated WhatsApp Chatbot functionality across client websites for direct customer communication.',
+      'Implemented interactive UI enhancements, fixed bugs in existing codebases, and used AI-assisted workflows for ~30% faster delivery.',
+    ],
+  },
+  {
+    id: 'current-tech-lit',
+    yearDisplay: '2024',
+    dateRange: 'JUN 2024 — NOV 2024',
+    role: 'Technical Content Writer Intern',
+    organization: 'Current Technical Literature',
+    bullets: [
+      'Researched and authored technical content on emerging technologies including Web3 and modern software development.',
+      'Translated complex engineering concepts into structured, accessible technical documentation.',
+    ],
+  },
+  {
+    id: 'bca-aps',
+    yearDisplay: '2024',
+    dateRange: 'BCA · CGPA 7.0',
+    role: 'Bachelor of Computer Applications (BCA)',
+    organization: 'APS University, Rewa',
+    bullets: [
+      'Built core foundations in DSA, OOP, DBMS, Operating Systems, and Computer Networks while solving 450+ LeetCode problems.',
+      'Served as Placement Coordinator, placed 5th in the India Open Marathon Hackathon, and completed the PW Skills Full Stack Program (PwC-certified).',
+    ],
+  },
+];
+
+export const ACHIEVEMENTS = [
+  'Secured 5th position in India Open Marathon Hackathon; also participated in a hackathon in Bhopal.',
+  'Solved 450+ Data Structures and Algorithms problems on LeetCode.',
+  'Served as Placement Coordinator.',
+  'Completed Full Stack Development Program from PW Skills (PwC-certified curriculum).',
+  'Contributed to open-source projects through GitHub.',
+];

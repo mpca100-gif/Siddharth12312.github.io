@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
+import { SpotlightCard } from './SpotlightCard';
 
 type FilterTab = 'All' | 'Web & Backend' | 'AI & Data' | 'Cloud & CS';
 
@@ -58,9 +59,15 @@ export function SkillsSection() {
           </div>
         </div>
 
-        <div className="skills-grid">
-          {visibleGroups.map((group) => (
-            <div key={group.category} className="skill-card">
+        <div className="skills-grid" key={tab}>
+          {visibleGroups.map((group, idx) => (
+            <SpotlightCard
+              key={group.category}
+              className="skill-card"
+              maxTilt={4.5}
+              enableReveal
+              revealDelayMs={idx * 45}
+            >
               <h3 className="skill-card-title">{group.category}</h3>
               <div className="skill-pills">
                 {group.items.map((item) => (
@@ -69,7 +76,7 @@ export function SkillsSection() {
                   </span>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
           ))}
         </div>
       </div>

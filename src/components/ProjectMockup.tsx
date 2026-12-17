@@ -19,6 +19,7 @@ import { ProjectItem } from '../data/portfolioData';
 function StudioDisplayFrame({ title, accent, children }: { title: string; accent?: string; children: React.ReactNode }) {
   return (
     <div
+      className="studio-display-frame"
       style={{
         maxWidth: '940px',
         margin: '0 auto',

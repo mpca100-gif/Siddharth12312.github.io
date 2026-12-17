@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowRight, ExternalLink, Sparkles } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { PROFILE } from '../data/portfolioData';
+import { SpotlightCard } from './SpotlightCard';
 
 interface HeroSectionProps {
   onOpenHire: () => void;
@@ -88,7 +89,7 @@ export function HeroSection({ onOpenHire, onSeeWork, onOpenAbilityCard }: HeroSe
         </div>
 
         <div className="hero-visual-col">
-          <div className="hero-portrait-card">
+          <SpotlightCard className="hero-portrait-card" maxTilt={3.5}>
             <img
               src="portrait.jpg"
               alt="Siddharth Singh Sengar"
@@ -122,7 +123,7 @@ export function HeroSection({ onOpenHire, onSeeWork, onOpenAbilityCard }: HeroSe
               <Sparkles size={15} />
               <span>My ability card</span>
             </button>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
 

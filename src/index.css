@@ -298,6 +298,71 @@ button {
   font-weight: 600;
 }
 
+/* Interactive Card Effects (3D Tilt + Cursor Spotlight + Scroll Reveal) */
+.fx-card {
+  position: relative;
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.fx-card.is-hidden-reveal {
+  opacity: 0;
+  transform: perspective(1100px) translateY(28px) scale(0.982);
+}
+
+.fx-card.is-revealed {
+  opacity: 1;
+}
+
+.fx-card-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.24),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 3;
+}
+
+html[data-mode='dark'] .fx-card-spotlight {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 224, 194, 0.09),
+    transparent 65%
+  );
+}
+
+.fx-card-border-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--spot-opacity, 0);
+  padding: 1px;
+  background: radial-gradient(
+    300px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(133, 120, 120, 0.48),
+    transparent 60%
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  transition: opacity 0.3s ease;
+  z-index: 4;
+}
+
 /* Skeuomorphic Spiral Flip Notepad */
 .notepad-wrap {
   margin-top: 1.4rem;
@@ -309,6 +374,7 @@ button {
 
 .notepad-stack {
   position: relative;
+  overflow: hidden;
   background: var(--notepad-paper);
   border: 1px solid var(--line);
   border-radius: 1.1rem;
@@ -320,12 +386,40 @@ button {
     0 9px 0 var(--surface-2),
     0 15px 0 var(--ink),
     0 28px 40px -16px rgba(26, 24, 24, 0.28);
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
   user-select: none;
 }
 
+.notepad-stack::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.45) 48%,
+    transparent 75%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
 .notepad-stack:hover {
-  transform: rotate(-0.5deg) translateY(-2px);
+  transform: rotate(-0.4deg) translateY(-4px) scale(1.012);
+  box-shadow:
+    0 6px 0 var(--notepad-edge),
+    0 12px 0 var(--surface-2),
+    0 18px 0 var(--ink),
+    0 34px 48px -14px rgba(26, 24, 24, 0.34);
+}
+
+.notepad-stack:hover::after {
+  transform: translateX(120%);
+}
+
+.notepad-stack:active {
+  transform: rotate(-1.2deg) scale(0.985);
 }
 
 .notepad-rings {
@@ -440,7 +534,24 @@ button {
   flex-direction: column;
   justify-content: flex-end;
   align-items: center;
-  box-shadow: inset 0 18px 40px rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 18px 40px rgba(255, 255, 255, 0.22),
+    0 28px 54px -26px rgba(26, 24, 24, 0.28);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.hero-portrait-card:hover {
+  box-shadow:
+    inset 0 18px 40px rgba(255, 255, 255, 0.28),
+    0 34px 66px -22px rgba(26, 24, 24, 0.36);
+}
+
+.hero-portrait-card img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-portrait-card:hover img {
+  transform: scale(1.03);
 }
 
 .hero-portrait-monogram {
@@ -560,9 +671,17 @@ html[data-mode='dark'] .hero-bottom-strip {
   padding: 12px 12px 0;
   border-radius: 999px 999px 0 0;
   background: var(--door-frame);
+  perspective: 950px;
   box-shadow:
     inset 0 2px 6px rgba(255, 255, 255, 0.6),
     0 20px 36px -18px var(--door-frame-shadow);
+}
+
+.door-inner-shadow {
+  position: relative;
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(circle at 85% 50%, rgba(255, 214, 150, 0.38), rgba(14, 12, 12, 0.92) 72%);
+  overflow: hidden;
 }
 
 html[data-mode='dark'] .door-arch-frame {
@@ -583,6 +702,7 @@ html[data-mode='dark'] .door-arch-frame {
   flex-direction: column;
   align-items: center;
   text-align: center;
+  transform-origin: left center;
   background-image: repeating-linear-gradient(
     90deg,
     rgba(255, 255, 255, 0.04) 0px,
@@ -591,11 +711,12 @@ html[data-mode='dark'] .door-arch-frame {
     rgba(0, 0, 0, 0.09) 8px
   );
   box-shadow: inset 0 10px 24px rgba(0, 0, 0, 0.25);
-  transition: filter 0.3s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.3s ease;
 }
 
 .door-leaf:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.07);
+  transform: rotateY(-12deg);
 }
 
 .door-plaque {
@@ -614,6 +735,28 @@ html[data-mode='dark'] .door-arch-frame {
   line-height: 1.25;
   text-transform: uppercase;
   position: relative;
+  overflow: hidden;
+}
+
+.door-plaque::before {
+  left: 6px;
+}
+
+.door-plaque::after {
+  right: 6px;
+}
+
+.door-plaque-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 50%, transparent 80%);
+  transform: translateX(-130%);
+  transition: transform 0.65s ease;
+  pointer-events: none;
+}
+
+.door-leaf:hover .door-plaque-glint {
+  transform: translateX(130%);
 }
 
 .door-plaque::before,
@@ -812,12 +955,12 @@ html[data-mode='dark'] .door-hover-card {
   border: 1px solid var(--line);
   border-radius: 1.35rem;
   padding: 1.25rem 1.3rem;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 12px 28px -20px rgba(26, 24, 24, 0.22);
 }
 
 .skill-card:hover {
-  transform: translateY(-2px);
   border-color: var(--accent);
+  box-shadow: 0 22px 42px -20px rgba(26, 24, 24, 0.32);
 }
 
 .skill-card-title {
@@ -842,6 +985,14 @@ html[data-mode='dark'] .door-hover-card {
   background: var(--surface);
   color: var(--ink);
   border: 1px solid var(--line);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.skill-pill:hover {
+  transform: translateY(-2px);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 /* My Story Sticky Dial Timeline */
@@ -1190,26 +1341,20 @@ html[data-mode='dark'] .door-hover-card {
   box-shadow: var(--card-shadow);
   display: flex;
   flex-direction: column;
-  opacity: 0;
-  transform: translateY(24px);
-  animation: cardRevealIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
 }
 
 .project-showcase-card:hover {
-  transform: translateY(-4px);
   border-color: var(--accent);
+  box-shadow: 0 36px 80px -26px rgba(26, 24, 24, 0.34);
 }
 
-@keyframes cardRevealIn {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.studio-display-frame {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.project-showcase-card:hover .studio-display-frame {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: 0 34px 72px -22px rgba(0, 0, 0, 0.42);
 }
 
 .project-stage {
@@ -1309,6 +1454,14 @@ html[data-mode='dark'] .project-stage {
   background: var(--surface);
   border: 1px solid var(--line);
   color: var(--ink);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.project-stack-pill:hover {
+  transform: translateY(-2px);
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
 }
 
 /* Responsive */

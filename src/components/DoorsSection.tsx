@@ -52,23 +52,26 @@ export function DoorsSection({ onSelectDoor }: DoorsSectionProps) {
                   onMouseEnter={() => setHoveredIdx(idx)}
                 >
                   <div className="door-arch-frame">
-                    <button
-                      type="button"
-                      className="door-leaf"
-                      style={{ backgroundColor: door.color }}
-                      onClick={() => onSelectDoor(door.id)}
-                      aria-label={`Enter ${door.title} projects`}
-                    >
-                      <div className="door-plaque">
-                        <div>{door.doorLabelTop}</div>
-                        <div>{door.doorLabelBottom}</div>
-                      </div>
+                    <div className="door-inner-shadow">
+                      <button
+                        type="button"
+                        className="door-leaf"
+                        style={{ backgroundColor: door.color }}
+                        onClick={() => onSelectDoor(door.id)}
+                        aria-label={`Enter ${door.title} projects`}
+                      >
+                        <div className="door-plaque">
+                          <span className="door-plaque-glint" aria-hidden="true" />
+                          <div>{door.doorLabelTop}</div>
+                          <div>{door.doorLabelBottom}</div>
+                        </div>
 
-                      <div className="door-hardware" aria-hidden="true">
-                        <div className="door-handle-bar" />
-                        <div className="door-keyhole" />
-                      </div>
-                    </button>
+                        <div className="door-hardware" aria-hidden="true">
+                          <div className="door-handle-bar" />
+                          <div className="door-keyhole" />
+                        </div>
+                      </button>
+                    </div>
                   </div>
 
                   <div className="door-enter-badge">Click to enter</div>

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ACHIEVEMENTS, STORY_TIMELINE } from '../data/portfolioData';
+import { SpotlightCard } from './SpotlightCard';
 
 export function StorySection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -79,7 +80,8 @@ export function StorySection() {
               </div>
             </div>
 
-            <div
+            <SpotlightCard
+              maxTilt={3}
               style={{
                 position: 'relative',
                 marginTop: '2.5rem',
@@ -119,7 +121,7 @@ export function StorySection() {
                   <li key={a}>• {a}</li>
                 ))}
               </ul>
-            </div>
+            </SpotlightCard>
           </div>
 
           <div className="story-timeline-list">

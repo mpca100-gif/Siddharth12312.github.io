@@ -1,6 +1,7 @@
 import { ArrowRight, CheckCircle2, ExternalLink } from 'lucide-react';
 import { DOORS, DisciplineId, PROFILE } from '../data/portfolioData';
 import { ProjectMockup } from './ProjectMockup';
+import { SpotlightCard } from './SpotlightCard';
 
 interface DisciplineViewProps {
   disciplineId: DisciplineId;
@@ -48,10 +49,13 @@ export function DisciplineView({ disciplineId, onSelectDoor, onOpenHire }: Disci
 
         <div className="project-showcase-list">
           {discipline.projects.map((project, idx) => (
-            <article
+            <SpotlightCard
+              as="article"
               key={project.id}
               className="project-showcase-card"
-              style={{ animationDelay: `${idx * 95}ms` }}
+              maxTilt={1.6}
+              enableReveal
+              revealDelayMs={idx * 75}
             >
               {/* TOP: Full-width Interactive Stage */}
               <div className="project-stage">
@@ -126,7 +130,7 @@ export function DisciplineView({ disciplineId, onSelectDoor, onOpenHire }: Disci
                   </div>
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
 

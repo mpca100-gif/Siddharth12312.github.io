@@ -219,13 +219,18 @@ export function AbilityCardModal({ open, onClose }: AbilityCardModalProps) {
                 overflow: 'hidden',
               }}
             >
-              {/* Holographic Glare */}
+              {/* Holographic Prism Foil & Glare */}
               <div
                 style={{
                   position: 'absolute',
                   inset: 0,
                   pointerEvents: 'none',
-                  background: `radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,244,204,0.28), transparent 55%)`,
+                  zIndex: 5,
+                  mixBlendMode: 'soft-light',
+                  background: `
+                    linear-gradient(${115 + tilt.ry * 2}deg, transparent 15%, rgba(255, 224, 150, 0.28) 38%, rgba(168, 225, 255, 0.24) 52%, rgba(255, 175, 225, 0.24) 66%, transparent 85%),
+                    radial-gradient(circle at ${tilt.glareX}% ${tilt.glareY}%, rgba(255,248,220,0.45), transparent 52%)
+                  `,
                 }}
               />
 

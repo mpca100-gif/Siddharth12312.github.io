@@ -10,6 +10,8 @@ import {
   Shield,
   ShoppingBag,
   Sparkles,
+  BarChart3,
+  Terminal,
   Trophy,
   Users,
 } from 'lucide-react';
@@ -631,6 +633,44 @@ export function ProjectMockup({ type }: { type: ProjectItem['mockupType'] }) {
               <div style={{ color: 'var(--muted)', fontSize: '0.8rem', lineHeight: 1.5 }}>{row.v}</div>
             </div>
           ))}
+        </div>
+      </StudioDisplayFrame>
+    );
+  }
+
+  if (type === 'python-cli') {
+    return (
+      <StudioDisplayFrame title="python — terminal" accent="#2F6F6A">
+        <div className="mono" style={{ fontSize: '0.82rem', lineHeight: 1.9 }}>
+          <div><Terminal size={16} color="#2F6F6A" /> $ python main.py --help</div>
+          <div style={{ color: 'var(--muted)' }}>usage: clean, testable command-line tools</div>
+          <div>$ python -m unittest</div>
+          <div style={{ color: '#2F6F6A', fontWeight: 700 }}>OK — all tests passed</div>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginTop: '0.8rem' }}>
+            {['argparse', 'pathlib', 'secrets', 'unittest'].map((tool) => (
+              <span key={tool} className="skill-pill" style={{ fontSize: '0.76rem' }}>{tool}</span>
+            ))}
+          </div>
+        </div>
+      </StudioDisplayFrame>
+    );
+  }
+
+  if (type === 'data-analytics') {
+    return (
+      <StudioDisplayFrame title="pandas — insights dashboard" accent="#2F6F6A">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem', alignItems: 'center' }}>
+          <div>
+            <BarChart3 size={20} color="#2F6F6A" />
+            <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--muted)', marginTop: '0.5rem' }}>CLEAN → AGGREGATE → VISUALISE</div>
+            <div style={{ fontSize: '1.6rem', fontWeight: 800, letterSpacing: '-0.03em', marginTop: '0.3rem' }}>Decision-ready insights</div>
+            <div style={{ fontSize: '0.84rem', color: 'var(--muted)', marginTop: '0.3rem' }}>KPIs, segments and trends from raw sales and customer data.</div>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'flex-end', gap: '0.55rem', height: '9rem' }}>
+            {[42, 58, 50, 74, 66, 92].map((height, index) => (
+              <div key={index} style={{ flex: 1, height: height + '%', borderRadius: '0.4rem 0.4rem 0 0', background: index === 5 ? '#2F6F6A' : 'var(--line)' }} />
+            ))}
+          </div>
         </div>
       </StudioDisplayFrame>
     );

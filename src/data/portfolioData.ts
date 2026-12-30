@@ -510,6 +510,10 @@ export const SKILL_GROUPS: SkillGroup[] = [
     items: ['LangChain', 'RAG', 'OpenAI API', 'Gemini API', 'Hugging Face', 'Prompt Engineering', 'Vector Embeddings'],
   },
   {
+    category: 'Python & Data Analytics',
+    items: ['Python', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'SQL', 'Excel', 'Data Cleaning', 'Exploratory Data Analysis'],
+  },
+  {
     category: 'Cloud & DevOps',
     items: ['AWS (EC2, S3, VPC)', 'Docker', 'Linux', 'Git', 'GitHub Actions', 'CI/CD Fundamentals'],
   },

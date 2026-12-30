@@ -1,4 +1,4 @@
-export type DisciplineId = 'full-stack' | 'ai-genai' | 'cloud-backend' | 'dsa-leadership';
+export type DisciplineId = 'full-stack' | 'ai-genai' | 'python-data' | 'cloud-backend' | 'dsa-leadership';
 
 export interface ProjectItem {
   id: string;
@@ -23,6 +23,8 @@ export interface ProjectItem {
     | 'whatsapp'
     | 'aws-docker'
     | 'leetcode'
+    | 'python-cli'
+    | 'data-analytics'
     | 'hackathon';
 }
 
@@ -61,7 +63,7 @@ export const PROFILE = {
   statusBadge: 'Open to Software & AI Engineering Roles',
   locationLabel: 'INDIA · REMOTE-FIRST',
   educationBadge: "IIT PATNA MCA '28",
-  tagline: 'Full-Stack Developer | React & Node.js | Next.js | TypeScript | Python | AI / GenAI',
+  tagline: 'Full-Stack Developer | React & Node.js | Next.js | TypeScript | Python | Data Analytics | AI / GenAI',
   summary:
     'Full-Stack Developer with hands-on experience designing, developing, and maintaining web applications using React, Node.js, Express, MongoDB, Next.js, TypeScript, and Python. Experienced in RESTful APIs, authentication, database design, WhatsApp Chatbot integration, and AI-powered applications using LangChain, OpenAI APIs, and RAG.',
   links: {
@@ -77,6 +79,7 @@ export const PROFILE = {
     'Software Engineer',
     'Next.js Builder',
     'AI / GenAI Dev',
+    'Python & Data Analyst',
     'Problem Solver',
   ],
   abilityStats: [
@@ -261,6 +264,97 @@ export const DOORS: DoorDiscipline[] = [
         ],
         stack: ['Python', 'LangChain', 'Vector Database', 'Embeddings', 'LLM'],
         mockupType: 'rag-qa',
+      },
+    ],
+  },
+  {
+    id: 'python-data',
+    doorLabelTop: 'PYTHON &',
+    doorLabelBottom: 'DATA',
+    title: 'Python & Data Analytics',
+    kicker: 'PYTHON · PANDAS · SQL · DATA VISUALISATION',
+    summary:
+      'Python automation tools and data-analytics projects that turn raw sales and customer data into clear, decision-ready insights.',
+    color: '#2F6F6A',
+    colorDark: '#214F4B',
+    accentTint: '#4E8A84',
+    capabilities: [
+      'Python CLI tools with argparse, pathlib and automated tests',
+      'Data cleaning and exploratory analysis with pandas',
+      'SQL-style aggregation and KPI reporting',
+      'Charts and dashboards with Matplotlib and Seaborn',
+      'Customer, sales and churn analysis for business decisions',
+    ],
+    projects: [
+      {
+        id: 'data-analytics-sales-insights',
+        tag: 'DATA ANALYTICS · SALES INSIGHTS',
+        title: 'Sales Insights Dashboard',
+        subtitle: 'Revenue, product and regional performance from 1,200 orders',
+        description:
+          'A data-analytics project that cleans 1,200 synthetic e-commerce orders, engineers revenue, month and profit-margin fields, and answers which products, categories, regions and channels drive performance.',
+        highlights: [
+          'Cleaned data and engineered revenue, month and profit-margin columns with pandas',
+          'Aggregated KPIs by product, category, region, channel and month',
+          'Visualised monthly revenue trend, category revenue and profit margin by category',
+          'Findings: £1,032,914 total revenue, 41.6% average margin, North the top region',
+        ],
+        stack: ['Python', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+        metric: '£1,032,914 Revenue Analysed',
+        repoUrl: 'https://github.com/mpca100-gif/data-analytics-sales-insights',
+        mockupType: 'data-analytics',
+      },
+      {
+        id: 'data-analytics-customer-churn',
+        tag: 'DATA ANALYTICS · CUSTOMER CHURN',
+        title: 'Customer Churn Analysis',
+        subtitle: 'Why customers leave — and which segments to save first',
+        description:
+          'An analysis of 1,000 telecom customers that cleans contract, tenure and charges data, segments churn by contract, payment method, internet service and tenure, and turns the patterns into retention recommendations.',
+        highlights: [
+          'Cleaned missing total charges and engineered a tenure-group column',
+          'Segmented churn by contract, payment method, internet service and tenure',
+          'Findings: 26.5% overall churn, month-to-month contracts churn at 42.8%',
+          'Recommended annual-contract incentives, autopay migration and early-tenure onboarding',
+        ],
+        stack: ['Python', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
+        metric: '26.5% Churn Rate Identified',
+        repoUrl: 'https://github.com/mpca100-gif/data-analytics-customer-churn',
+        mockupType: 'data-analytics',
+      },
+      {
+        id: 'python-password-strength-checker',
+        tag: 'PYTHON · SECURITY CLI',
+        title: 'Password Strength Checker',
+        subtitle: 'Entropy-based password scoring with actionable feedback',
+        description:
+          'A dependency-free Python command-line tool that scores passwords out of 100, estimates entropy and crack time, flags common passwords, dictionary words, sequences and repeated characters, and suggests stronger alternatives.',
+        highlights: [
+          'Scores passwords 0–100 with Very Weak to Excellent ratings',
+          'Estimates entropy in bits and brute-force crack time',
+          'Detects common passwords, dictionary words, keyboard walks and repeats',
+          'Generates strong passwords with the secrets module; covered by unit tests',
+        ],
+        stack: ['Python', 'argparse', 'secrets', 'unittest'],
+        repoUrl: 'https://github.com/mpca100-gif/python-password-strength-checker',
+        mockupType: 'python-cli',
+      },
+      {
+        id: 'python-file-organiser',
+        tag: 'PYTHON · AUTOMATION CLI',
+        title: 'File Organiser',
+        subtitle: 'Sorts messy folders by type or date — safely',
+        description:
+          'A dependency-free Python command-line tool that sorts files into category folders by extension or into year-month folders by modification date, with a dry-run preview and collision-safe renaming.',
+        highlights: [
+          'Sorts into Images, Documents, Audio, Video, Archives, Code and more',
+          'Optional date mode groups files into YYYY-MM folders',
+          'Dry-run preview before anything moves; never overwrites existing files',
+          'Recursive mode with a summary report; covered by unit tests',
+        ],
+        stack: ['Python', 'pathlib', 'argparse', 'unittest'],
+        repoUrl: 'https://github.com/mpca100-gif/python-file-organiser',
+        mockupType: 'python-cli',
       },
     ],
   },

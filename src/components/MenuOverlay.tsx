@@ -27,11 +27,12 @@ export function MenuOverlay({
     { num: '01', label: 'Home', action: () => onNavigateHomeSection() },
     { num: '02', label: 'Full-Stack Web', action: () => onOpenDiscipline('full-stack') },
     { num: '03', label: 'AI & GenAI', action: () => onOpenDiscipline('ai-genai') },
-    { num: '04', label: 'Cloud & Backend', action: () => onOpenDiscipline('cloud-backend') },
-    { num: '05', label: 'DSA & Leadership', action: () => onOpenDiscipline('dsa-leadership') },
-    { num: '06', label: 'Tech Stack', action: () => onNavigateHomeSection('skills') },
-    { num: '07', label: 'My Story', action: () => onNavigateHomeSection('my-story') },
-    { num: '08', label: 'Ability Card', action: onOpenAbilityCard },
+    { num: '04', label: 'Python & Data Analytics', action: () => onOpenDiscipline('python-data') },
+    { num: '05', label: 'Cloud & Backend', action: () => onOpenDiscipline('cloud-backend') },
+    { num: '06', label: 'DSA & Leadership', action: () => onOpenDiscipline('dsa-leadership') },
+    { num: '07', label: 'Tech Stack', action: () => onNavigateHomeSection('skills') },
+    { num: '08', label: 'My Story', action: () => onNavigateHomeSection('my-story') },
+    { num: '09', label: 'Ability Card', action: onOpenAbilityCard },
   ];
 
   return (

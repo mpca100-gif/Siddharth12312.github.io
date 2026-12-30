@@ -58,7 +58,10 @@ export function Footer({
               <button type="button" className="footer-link" onClick={() => onOpenDiscipline('ai-genai')}>
                 AI &amp; GenAI
               </button>
-              <button type="button" className="footer-link" onClick={() => onOpenDiscipline('cloud-backend')}>
+              <button type="button" className="footer-link" onClick={() => onOpenDiscipline('python-data')}>
+              Python &amp; Data Analytics
+            </button>
+            <button type="button" className="footer-link" onClick={() => onOpenDiscipline('cloud-backend')}>
                 Cloud &amp; Backend
               </button>
               <button type="button" className="footer-link" onClick={() => onOpenDiscipline('dsa-leadership')}>

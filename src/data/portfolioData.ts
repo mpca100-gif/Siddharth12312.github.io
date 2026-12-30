@@ -9,6 +9,8 @@ export interface ProjectItem {
   highlights: string[];
   stack: string[];
   metric?: string;
+  liveUrl?: string;
+  repoUrl?: string;
   mockupType:
     | 'ems'
     | 'shopbase'
@@ -67,8 +69,8 @@ export const PROFILE = {
     linkedinHandle: 'linkedin.com/in/siddharthsengar-iit',
     github: 'https://github.com/mpca100-gif',
     githubHandle: 'github.com/mpca100-gif',
-    leetcode: 'https://leetcode.com/u/sidpratap',
-    leetcodeHandle: 'leetcode.com/u/sidpratap',
+    leetcode: 'https://leetcode.com/u/sidpratap3456',
+    leetcodeHandle: 'leetcode.com/u/sidpratap3456',
   },
   flipRoles: [
     'Full-Stack Dev',
@@ -110,6 +112,18 @@ export const DOORS: DoorDiscipline[] = [
       'Responsive interfaces with React, Vite & Tailwind CSS',
     ],
     projects: [
+      {
+        id: 'ajaia-docslite',
+        tag: 'DOCUMENT EDITOR · WEB APP',
+        title: 'AJAIA DocsLite',
+        subtitle: 'Google Docs inspired document editor',
+        description: 'A Google Docs inspired editor for creating and editing documents in the browser, deployed live on GitHub Pages.',
+        highlights: ['Google Docs inspired editing experience', 'Live deployment on GitHub Pages', 'Source available on GitHub'],
+        stack: ['Web App', 'Document Editor', 'GitHub Pages'],
+        liveUrl: 'https://mpca100-gif.github.io/ajaia-docslite/',
+        repoUrl: 'https://github.com/mpca100-gif/ajaia-docslite',
+        mockupType: 'landing',
+      },
       {
         id: 'ems',
         tag: 'FULL-STACK SYSTEM · RBAC',
@@ -204,6 +218,19 @@ export const DOORS: DoorDiscipline[] = [
       'Prompt engineering & measurable latency/time wins',
     ],
     projects: [
+
+      {
+        id: 'tensorpass-ai-connect',
+        tag: 'AI CONNECT · REACT / TYPESCRIPT',
+        title: 'TensorPass AI Connect Portfolio',
+        subtitle: 'AI Connect portfolio built with React and TypeScript',
+        description: 'A React and TypeScript portfolio for TensorPass AI Connect, deployed live on GitHub Pages.',
+        highlights: ['Built with React and TypeScript', 'Live deployment on GitHub Pages', 'Source available on GitHub'],
+        stack: ['React', 'TypeScript', 'GitHub Pages'],
+        liveUrl: 'https://mpca100-gif.github.io/tensorpass-aiconnect-portfolio/',
+        repoUrl: 'https://github.com/mpca100-gif/tensorpass-aiconnect-portfolio',
+        mockupType: 'landing',
+      },
       {
         id: 'ai-resume-analyzer',
         tag: 'RAG · NLP APPLICATION',
@@ -256,6 +283,29 @@ export const DOORS: DoorDiscipline[] = [
       'API verification & automated testing (Postman, Jest)',
     ],
     projects: [
+      {
+        id: 'innovaccer-ingest-service',
+        tag: 'FASTAPI · IDEMPOTENT INGEST',
+        title: 'Innovaccer Ingest Service',
+        subtitle: 'FastAPI idempotent ingest-and-merge service',
+        description: 'A FastAPI service for idempotent ingest-and-merge of incoming records, deployed live on Railway.',
+        highlights: ['Idempotent ingest-and-merge design', 'FastAPI backend service', 'Live deployment on Railway'],
+        stack: ['FastAPI', 'Python', 'Railway'],
+        liveUrl: 'https://innovaccer-ingest-service-production.up.railway.app',
+        repoUrl: 'https://github.com/mpca100-gif/innovaccer-ingest-service',
+        mockupType: 'aws-docker',
+      },
+      {
+        id: 'spotter-fuel-route',
+        tag: 'DJANGO · FUEL ROUTE API',
+        title: 'Spotter Fuel Route',
+        subtitle: 'Django fuel route API',
+        description: 'A Django API for planning fuel routes, with the source available on GitHub.',
+        highlights: ['Django REST API for fuel route planning', 'Route and fuel-stop oriented backend', 'Source available on GitHub'],
+        stack: ['Django', 'Python', 'REST API'],
+        repoUrl: 'https://github.com/mpca100-gif/spotter-fuel-route',
+        mockupType: 'bus',
+      },
       {
         id: 'whatsapp-integrations',
         tag: 'PRODUCTION CLIENT WORK · WEBSITE ON CALL',
@@ -312,7 +362,7 @@ export const DOORS: DoorDiscipline[] = [
         id: 'leetcode-cs',
         tag: 'ALGORITHMS & CS CORE',
         title: '450+ DSA Problems & CS Foundations',
-        subtitle: 'Consistent problem-solving on LeetCode (sidpratap)',
+        subtitle: 'Consistent problem-solving on LeetCode (sidpratap3456)',
         description:
           'Solved 450+ Data Structures and Algorithms problems on LeetCode alongside deep academic grounding in OOP, DBMS, Operating Systems, Computer Networks, and System Design Basics.',
         highlights: [

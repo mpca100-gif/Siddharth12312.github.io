@@ -94,7 +94,8 @@ export function DisciplineView({ disciplineId, onSelectDoor, onOpenHire }: Disci
                   )}
                 </div>
 
-                <div className="project-details-grid">
+                {(project.liveUrl || project.repoUrl) && (<div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', margin: '0.75rem 0' }}>{project.liveUrl && (<a href={project.liveUrl} target="_blank" rel="noreferrer" className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', fontWeight: 600 }}>Live site <ExternalLink size={13} /></a>)}{project.repoUrl && (<a href={project.repoUrl} target="_blank" rel="noreferrer" className="mono" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.78rem', fontWeight: 600 }}>GitHub repo <ExternalLink size={13} /></a>)}</div>)}
+          <div className="project-details-grid">
                   <div>
                     <p className="project-desc">{project.description}</p>
                     <ul className="project-highlights">

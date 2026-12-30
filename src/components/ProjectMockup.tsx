@@ -638,7 +638,7 @@ export function ProjectMockup({ type }: { type: ProjectItem['mockupType'] }) {
 
   if (type === 'leetcode') {
     return (
-      <StudioDisplayFrame title="leetcode.com/u/sidpratap" accent="#9F613F">
+      <StudioDisplayFrame title="leetcode.com/u/sidpratap3456" accent="#9F613F">
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '1rem', alignItems: 'center' }}>
           <div style={{ padding: '1rem', borderRadius: '0.95rem', background: 'var(--surface)', border: '1px solid var(--line)' }}>
             <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--muted)' }}>PROBLEM SOLVING</div>

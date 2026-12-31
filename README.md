@@ -1,5 +1,7 @@
 # Siddharth Singh Sengar — Personal Portfolio
 
+**[Live demo →](https://siddharth12312-github-io.vercel.app/)**
+
 An editorial, interactive portfolio built with React, TypeScript, and Vite — featuring a warm linen/charcoal theme toggled by a hanging pull-cord, a skeuomorphic spiral flip-notepad, four interactive discipline doors, a 3D holographic ability card, a scroll-synced rotary dial timeline, and interactive project mockups.
 
 ## Run Locally

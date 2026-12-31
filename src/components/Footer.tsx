@@ -24,7 +24,7 @@ export function Footer({
       <div className="shell">
         <div className="status-dot-row" style={{ color: '#A69999', fontSize: '0.78rem', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
           <span className="status-dot" />
-          <span>Available for engineering &amp; AI roles</span>
+          <span>Available for MERN stack &amp; data analytics roles</span>
         </div>
 
         <h2 className="footer-headline">
@@ -33,7 +33,7 @@ export function Footer({
         </h2>
 
         <p className="footer-sub">
-          Full-stack web applications, RAG &amp; LangChain pipelines, scalable APIs, and product engineering — built end to end with clean architecture.
+          MERN stack web applications, RESTful APIs, and data analytics with Python and SQL — built end to end with clean architecture.
         </p>
 
         <div className="hero-cta-row">
@@ -53,13 +53,13 @@ export function Footer({
             <div className="footer-col-label">Work</div>
             <div className="footer-links-2col">
               <button type="button" className="footer-link" onClick={() => onOpenDiscipline('full-stack')}>
-                Full-Stack Web
+                MERN Stack Development
               </button>
               <button type="button" className="footer-link" onClick={() => onOpenDiscipline('ai-genai')}>
                 AI &amp; GenAI
               </button>
               <button type="button" className="footer-link" onClick={() => onOpenDiscipline('python-data')}>
-              Python &amp; Data Analytics
+              Data Analytics
             </button>
             <button type="button" className="footer-link" onClick={() => onOpenDiscipline('cloud-backend')}>
                 Cloud &amp; Backend
@@ -68,7 +68,7 @@ export function Footer({
                 DSA &amp; Leadership
               </button>
               <button type="button" className="footer-link" onClick={() => onNavigateHomeSection('skills')}>
-                Technical Arsenal
+                Technical Skills
               </button>
             </div>
           </div>

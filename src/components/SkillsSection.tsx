@@ -2,12 +2,12 @@ import { useState } from 'react';
 import { SKILL_GROUPS } from '../data/portfolioData';
 import { SpotlightCard } from './SpotlightCard';
 
-type FilterTab = 'All' | 'Web & Backend' | 'AI & Data' | 'Cloud & CS';
+type FilterTab = 'All' | 'MERN Stack' | 'Data Analytics' | 'Cloud & CS';
 
 const FILTER_MAP: Record<FilterTab, string[]> = {
   All: SKILL_GROUPS.map((g) => g.category),
-  'Web & Backend': ['Languages', 'Frontend', 'Backend & Auth', 'Testing & Integrations'],
-  'AI & Data': ['AI & GenAI', 'Databases & Vector'],
+  'MERN Stack': ['Languages', 'Frontend', 'Backend & Auth', 'Testing & Integrations'],
+  'Data Analytics': ['AI & GenAI', 'Databases & Vector'],
   'Cloud & CS': ['Cloud & DevOps', 'CS Fundamentals'],
 };
 
@@ -20,7 +20,7 @@ export function SkillsSection() {
       <div className="shell">
         <div className="skills-band-header">
           <div>
-            <div className="story-kicker">Technical arsenal</div>
+            <div className="story-kicker">Technical skills</div>
             <h2
               style={{
                 margin: '0.5rem 0 0',
@@ -29,12 +29,12 @@ export function SkillsSection() {
                 fontWeight: 800,
               }}
             >
-              Tools I ship production systems with.
+              MERN stack and data analytics tools I work with.
             </h2>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-            {(['All', 'Web & Backend', 'AI & Data', 'Cloud & CS'] as FilterTab[]).map((t) => {
+            {(['All', 'MERN Stack', 'Data Analytics', 'Cloud & CS'] as FilterTab[]).map((t) => {
               const active = tab === t;
               return (
                 <button

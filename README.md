@@ -1,8 +1,8 @@
-# Siddharth Singh Sengar — Personal Portfolio
+# Siddharth Singh Sengar — MERN Stack Developer & Data Analyst
 
 **[Live demo →](https://siddharth12312-github-io.vercel.app/)**
 
-An editorial, interactive portfolio built with React, TypeScript, and Vite — featuring a warm linen/charcoal theme toggled by a hanging pull-cord, a skeuomorphic spiral flip-notepad, four interactive discipline doors, a 3D holographic ability card, a scroll-synced rotary dial timeline, and interactive project mockups.
+Professional portfolio of Siddharth Singh Sengar, a MERN Stack Developer (MongoDB, Express, React, Node.js) and Data Analyst (Python, SQL, pandas) — BCA & MCA, graduated 2026. Built with React, TypeScript and Vite, featuring interactive project sections, a technical skills overview, an experience and education timeline, and a contact section.
 
 ## Run Locally
 

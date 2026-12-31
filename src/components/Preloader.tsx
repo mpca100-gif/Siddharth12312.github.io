@@ -84,7 +84,7 @@ export function Preloader({ onDone }: PreloaderProps) {
             Siddharth Singh Sengar
           </div>
           <div style={{ fontSize: '0.84rem', color: '#9D9191', marginTop: '0.2rem' }}>
-            Full-Stack &amp; AI/GenAI Engineering
+            MERN Stack Development &amp; Data Analytics
           </div>
         </div>
       </div>

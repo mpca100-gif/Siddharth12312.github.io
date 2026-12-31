@@ -66,7 +66,7 @@ export function Preloader({ onDone }: PreloaderProps) {
         }}
       >
         <span>Siddharth Sengar · Portfolio</span>
-        <span>Full-Stack · Next.js · AI / GenAI</span>
+        <span>MERN STACK · DATA ANALYTICS</span>
       </div>
 
       <div style={{ display: 'flex', justifyContent: 'center' }}>

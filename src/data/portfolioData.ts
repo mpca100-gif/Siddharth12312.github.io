@@ -60,12 +60,12 @@ export interface SkillGroup {
 export const PROFILE = {
   firstName: 'Siddharth',
   fullName: 'Siddharth Singh Sengar',
-  statusBadge: 'Open to Software & AI Engineering Roles',
+  statusBadge: 'Open to MERN Stack & Data Analytics Roles',
   locationLabel: 'INDIA · REMOTE-FIRST',
-  educationBadge: "IIT PATNA MCA '28",
-  tagline: 'Full-Stack Developer | React & Node.js | Next.js | TypeScript | Python | Data Analytics | AI / GenAI',
+  educationBadge: "BCA & MCA · GRADUATED 2026",
+  tagline: 'MERN Stack Developer | MongoDB · Express · React · Node.js | Data Analytics | Python · SQL',
   summary:
-    'Full-Stack Developer with hands-on experience designing, developing, and maintaining web applications using React, Node.js, Express, MongoDB, Next.js, TypeScript, and Python. Experienced in RESTful APIs, authentication, database design, WhatsApp Chatbot integration, and AI-powered applications using LangChain, OpenAI APIs, and RAG.',
+    'MERN Stack Developer and Data Analyst (BCA & MCA, graduated 2026) with hands-on experience building and maintaining web applications using MongoDB, Express, React and Node.js. Skilled in RESTful APIs, authentication, database design, and analysing data with Python, SQL, pandas and visualisation tools to support clear, data-driven decisions.',
   links: {
     linkedin: 'https://linkedin.com/in/siddharthsengar-iit',
     linkedinHandle: 'linkedin.com/in/siddharthsengar-iit',
@@ -75,33 +75,33 @@ export const PROFILE = {
     leetcodeHandle: 'leetcode.com/u/sidpratap3456',
   },
   flipRoles: [
-    'Full-Stack Dev',
+    'MERN Stack Developer',
     'Software Engineer',
-    'Next.js Builder',
-    'AI / GenAI Dev',
-    'Python & Data Analyst',
+    'React & Node.js Developer',
+    'Data Analyst',
+    'Python & SQL Analyst',
     'Problem Solver',
   ],
   abilityStats: [
-    { label: 'Full-Stack & Next.js', score: 92, dots: 9 },
-    { label: 'AI / RAG & LangChain', score: 88, dots: 9 },
+    { label: 'MERN Stack Development', score: 92, dots: 9 },
+    { label: 'Data Analytics (Python & SQL)', score: 88, dots: 9 },
     { label: 'Backend, Auth & DBs', score: 87, dots: 9 },
     { label: 'DSA & Problem Solving', score: 85, dots: 8 },
   ],
   abilityMeta: [
     { key: 'based', value: 'India' },
     { key: 'leetcode', value: '450+ Solved' },
-    { key: 'degree', value: 'MCA @ IIT Patna' },
+    { key: 'degree', value: 'BCA & MCA · Graduated 2026' },
   ],
 };
 
 export const DOORS: DoorDiscipline[] = [
   {
     id: 'full-stack',
-    doorLabelTop: 'FULL-STACK',
-    doorLabelBottom: 'WEB',
-    title: 'Full-Stack Web',
-    kicker: 'REACT · NODE.JS · NEXT.JS · TYPESCRIPT',
+    doorLabelTop: 'MERN',
+    doorLabelBottom: 'STACK',
+    title: 'MERN Stack Development',
+    kicker: 'MONGODB · EXPRESS · REACT · NODE.JS',
     summary:
       'Production web apps engineered end to end — from accessible React & Tailwind interfaces to role-based auth, WebSockets, and MongoDB/PostgreSQL APIs.',
     color: '#202E47',
@@ -271,7 +271,7 @@ export const DOORS: DoorDiscipline[] = [
     id: 'python-data',
     doorLabelTop: 'PYTHON &',
     doorLabelBottom: 'DATA',
-    title: 'Python & Data Analytics',
+    title: 'Data Analytics',
     kicker: 'PYTHON · PANDAS · SQL · DATA VISUALISATION',
     summary:
       'Python automation tools and data-analytics projects that turn raw sales and customer data into clear, decision-ready insights.',
@@ -531,13 +531,13 @@ export const STORY_TIMELINE: StoryEntry[] = [
   {
     id: 'iit-patna',
     yearDisplay: '2026',
-    dateRange: '2026 — 2028',
+    dateRange: 'Graduated 2026',
     role: 'Master of Computer Applications (MCA)',
     organization: 'Indian Institute of Technology (IIT) Patna',
-    location: 'Hybrid',
+    location: 'India',
     bullets: [
-      'Advancing software engineering, distributed systems, and applied AI/GenAI foundations at IIT Patna.',
-      'Combining academic computer science depth with production full-stack and RAG system engineering.',
+      'Focused on MERN stack development, data analytics, databases and software engineering.',
+      'Applied computer science foundations to full-stack web applications and data-driven problem-solving.',
     ],
   },
   {
@@ -554,7 +554,7 @@ export const STORY_TIMELINE: StoryEntry[] = [
   },
   {
     id: 'current-tech-lit',
-    yearDisplay: '2024',
+    yearDisplay: '2026',
     dateRange: 'JUN 2024 — NOV 2024',
     role: 'Technical Content Writer Intern',
     organization: 'Current Technical Literature',
@@ -565,8 +565,8 @@ export const STORY_TIMELINE: StoryEntry[] = [
   },
   {
     id: 'bca-aps',
-    yearDisplay: '2024',
-    dateRange: 'BCA · CGPA 7.0',
+    yearDisplay: '2026',
+    dateRange: 'Graduated 2026 · CGPA 7.0',
     role: 'Bachelor of Computer Applications (BCA)',
     organization: 'APS University, Rewa',
     bullets: [
